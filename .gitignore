@@ -1,0 +1,10 @@
+# Contains a phone number and personal email address
+Profile.pdf
+__pycache__/
+.gradio/
+# API keys
+.env
+.venv/
+# Career history, supplied to the host privately
+profile.md
+linkedin.txt
