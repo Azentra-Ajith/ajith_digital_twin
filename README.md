@@ -4,7 +4,7 @@ An AI agent that answers recruiters' and hiring teams' questions about my career
 
 I work in AI governance, data and cybersecurity. This project applies that thinking to a small, public-facing AI system: limit what it can do, check what it says, and hand over to a person when it reaches its limits.
 
-<!-- Once deployed, add: **[Try the live demo](https://YOUR-LINK)** -->
+**[Try the live demo](https://ajith-digital-twin.onrender.com/)**
 
 ## What it does
 
@@ -34,19 +34,6 @@ flowchart TD
 2. It answers, or calls a tool to pass on contact details or a question it can't answer.
 3. A second model call labels every sentence in the draft, for example as evidence, an overclaim or an opinion.
 4. Ordinary Python code removes the sentences that break a rule, and the visitor sees the rest.
-
-## Risks and controls
-
-| Risk | Control |
-|---|---|
-| Invented or inflated experience | Answers are limited to the supplied sources, and the reviewer flags overclaims |
-| AI making a hiring judgement | It gives evidence of alignment, not scores or verdicts, and says this isn't a full assessment |
-| Prompt injection | Visitor text is treated as information, not instructions. The tools can only send a message to me |
-| Personal data exposure | Private contact details are removed from the knowledge files, which are kept out of this repository |
-| Runaway cost | Limits on message length, history, tool rounds, output and concurrency, plus a separate API key |
-| Mistaken identity | The page says it's an AI and asks visitors to confirm important details with me |
-
-The twin represents me, so it leads with relevant experience and doesn't volunteer gaps against a job description. Its rules require a straight answer when someone asks directly about a particular skill or qualification, even when the answer is no.
 
 ## Code guide
 
