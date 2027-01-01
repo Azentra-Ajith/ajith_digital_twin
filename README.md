@@ -35,17 +35,6 @@ flowchart TD
 3. A second model call labels every sentence in the draft, for example as evidence, an overclaim or an opinion.
 4. Ordinary Python code removes the sentences that break a rule, and the visitor sees the rest.
 
-## Design decisions
-
-| Decision | Why |
-|---|---|
-| **The reviewer labels and code edits** | The reviewer can't rewrite an answer or add new claims. What's left is word for word what the agent drafted. |
-| **The guardrail fails closed** | If the check errors, the visitor gets a safe reply, never an unchecked draft. |
-| **The full profile goes in the prompt, with no vector database** | The source text is small enough to fit. This avoids retrieval misses and keeps the system simple. |
-| **Direct API calls, with no agent framework** | Two tools and one loop are easier to read, test and debug without one. |
-| **Tools report failure to the model** | The agent is told when a message wasn't sent, so it doesn't claim success. |
-| **Two notification channels** | If one fails, the other can still deliver the message. |
-
 ## Risks and controls
 
 | Risk | Control |
